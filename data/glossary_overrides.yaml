@@ -1,0 +1,105 @@
+# Hand-curated terminology rulings. Merged last, so these win over API / SKILL.md glossary rows.
+#
+# Direction of truth: the product is developed in China, so the CHINESE term (term_zh) is the anchor of every entry.
+# English / Japanese / Korean values are translations of it, never the other way round. When maintaining this file,
+# start from the Chinese term as it appears in zh-CN docs-v2, then fill in the localised forms. At query time the
+# Chinese form is the anchor and the other languages are expansions.
+terms:
+  - key: super_property
+    term_zh: 公共事件属性
+    term_en: Super Property
+    term_ja: 共通イベントプロパティ
+    term_ko: 공통 이벤트 속성
+    aliases: [公共属性, setSuperProperties, super properties]
+    wrong_zh: [超级属性]
+    ruling: 'The correct Chinese AE/TE term is "公共事件属性" (or "公共属性"). Never translate "Super Property" as "超级属性".'
+    def_en: Properties attached to every event sent by the SDK after they are set.
+  - key: preset_property
+    term_zh: 预置属性
+    term_en: Preset Property
+    term_ja: プリセットプロパティ
+    term_ko: 사전 설정 속성
+    aliases: [preset properties, "#-prefixed property"]
+    def_en: System-collected properties whose names start with "#" (e.g. #device_id, #os).
+  - key: tracking_plan
+    term_zh: 埋点方案
+    term_en: Tracking Plan
+    term_ja: トラッキングプラン
+    term_ko: 트래킹 플랜
+    aliases: [埋点, 埋点模板, tracking scheme, event schema]
+  - key: retention_analysis
+    term_zh: 留存分析
+    term_en: Retention Analysis
+    term_ja: リテンション分析
+    term_ko: 리텐션 분석
+    aliases: [留存, retention]
+  - key: event_analysis
+    term_zh: 事件分析
+    term_en: Event Analysis
+    term_ja: イベント分析
+    term_ko: 이벤트 분석
+    aliases: [Event Analytics]
+  - key: funnel_analysis
+    term_zh: 漏斗分析
+    term_en: Funnel Analysis
+    term_ja: ファネル分析
+    term_ko: 퍼널 분석
+    aliases: [漏斗, funnel]
+  - key: metric
+    term_zh: 指标
+    term_en: Metric
+    term_ja: 指標
+    term_ko: 지표
+    aliases: [metrics, KPI]
+  - key: srm
+    term_en: Sample Ratio Mismatch
+    term_zh: 样本比例不匹配
+    aliases: [SRM]
+    def_en: A/B testing diagnostic where observed group sizes deviate from the configured traffic split, indicating an assignment or exposure problem.
+  - key: ab_test
+    term_zh: A/B 实验
+    term_en: A/B Test
+    term_ja: A/Bテスト
+    term_ko: A/B 테스트
+    aliases: [A/B测试, AB测试, AB实验, A/B experiment, experiment, 实验]
+  - key: statistical_significance
+    term_zh: 统计显著性
+    term_en: Statistical Significance
+    term_ja: 統計的有意性
+    term_ko: 통계적 유의성
+    aliases: [显著性, 不显著, 显著, significant, not significant, significance, p-value, p值, 置信度]
+    def_en: Whether an observed difference between experiment groups is unlikely to be due to chance (usually p < 0.05).
+  - key: rollout
+    term_zh: 全量发布
+    term_en: Rollout
+    aliases: [放量, 全量, roll out, ship the treatment]
+  - key: exposure
+    term_zh: 曝光
+    term_en: Exposure
+    aliases: [实验曝光, exposure event, 进组]
+  - key: user_property
+    term_zh: 用户属性
+    term_en: User Property
+    term_ja: ユーザープロパティ
+    term_ko: 사용자 속성
+    aliases: [user properties, user_set, user_setOnce, user_add]
+  - key: event_property
+    term_zh: 事件属性
+    term_en: Event Property
+    term_ja: イベントプロパティ
+    term_ko: 이벤트 속성
+    aliases: [event properties]
+  - key: autotrack
+    term_zh: 自动采集
+    term_en: Autotrack
+    term_ja: 自動収集
+    term_ko: 자동 수집
+    aliases: [自动采集事件, auto-track, automatic event tracking, enableAutoTrack]
+  - key: distinct_id
+    term_zh: 访客 ID
+    term_en: Distinct ID
+    aliases: ["#distinct_id", 访客ID, visitor id, guest id, 匿名ID]
+  - key: account_id
+    term_zh: 账号 ID
+    term_en: Account ID
+    aliases: ["#account_id", 账号ID, login id]

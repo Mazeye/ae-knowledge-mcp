@@ -1,0 +1,11 @@
+.git
+.venv
+data/raw
+data/knowledge.db
+data/knowledge.db.tmp*
+data/manifest.json
+tests
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache

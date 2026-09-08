@@ -1,0 +1,88 @@
+version: 1
+defaults:
+  cache_dir: data/raw
+  concurrency: 8
+  timeout_s: 30
+  retries: 3
+  user_agent: "ae-knowledge-mcp/0.1 (+https://github.com/ThinkingAIAgenticEngine)"
+
+sources:
+  docs-v2:
+    enabled: true
+    priority: 1.0
+    license: "ThinkingData public product documentation"
+    base_url: https://docs-v2.thinkingdata.io/te-doc
+    versions: ["latest"]
+    langs: [zh-CN, en-US, ja-JP, ko-KR]
+    page_url: "https://docs-v2.thinkingdata.io/?code={code}&lan={lan}&version={version}"
+
+  ae-cli:
+    enabled: true
+    priority: 0.9
+    license: "MIT (package.json; no LICENSE file in repo)"
+    repo: { url: https://github.com/ThinkingAIAgenticEngine/ae-cli.git, ref: main }
+    # local_path: /opt/homebrew/lib/node_modules/@thinkingai/ae-cli
+    # extra_skills_dir: ~/.agents/skills
+    include:
+      - wiki/te-docs/synthesis/*.md
+      - tracking-plan-template/*.md
+      - skills/ae-data-integration-helper/SKILL.md
+      - skills/ae-data-integration-helper/references/*.md
+      - skills/ae-experiment-design/references/*.md
+      - skills/ae-experiment-design/scripts/*.py
+      - skills/ae-experiment-insight/references/*.md
+      - skills/ae-experiment-insight/scripts/*.py
+      - skills/ae-generate-tracking-plan/SKILL.md
+      - skills/ae-generate-tracking-plan/references/business-dimension-mapping.md
+      - skills/ae-generate-tracking-plan/references/autotrack-events.md
+      - skills/ae-generate-tracking-plan/references/te-api.md
+      - skills/ae-generate-tracking-plan/references/xlsx-schema.md
+      - skills/ae-generate-tracking-code/references/*.md
+      - skills/ae-community/references/community-*.md
+      - skills/ae-analysis/references/analysis_interpretation.md
+      - skills/ae-analysis/references/ai_models.md
+      - skills/ae-analysis/references/audience_models.md
+      - skills/ae-analysis/references/user_cluster_models.md
+      - skills/ae-analysis/references/user_tag_models.md
+      - skills/ae-analysis/references/rule_schema.md
+      - skills/ae-analysis/metadata_resolution.md
+      - skills/ae-data-integration/references/ue-mapping.md
+    exclude:
+      - wiki/te-docs/raw/**
+      - skills/ae-analysis/references/command_index.md
+      - skills/*/references/get_*.md
+      - "**/index.md"
+    glossary_from:
+      - skills/ae-data-integration-helper/SKILL.md
+      - skills/ae-generate-tracking-code/SKILL.md
+      - skills/ae-generate-tracking-plan/SKILL.md
+
+  scenario-skills:
+    enabled: true
+    priority: 0.85
+    license: "none declared (ThinkingAIAgenticEngine org)"
+    repo: { url: https://github.com/ThinkingAIAgenticEngine/scenario-skills.git, ref: release/6.1 }
+
+  apps-glossary:
+    enabled: true
+    priority: 1.0
+    license: "ThinkingData (first-party docs site)"
+    url: https://docs.apps.thinkingai.io/api/glossary/terms
+
+  apps-docs-ko:
+    enabled: true
+    priority: 0.8
+    license: "ThinkingData (first-party docs site)"
+    url: https://docs.apps.thinkingai.io/llms-full.txt
+    lang: ko-KR
+
+  tp-mcp:
+    enabled: true
+    priority: 0.7
+    license: MIT
+    repo: { url: https://github.com/wdd817/thinkingdata-mcp.git, ref: main }
+    npm:
+      - { name: thinkingai-taxonomy-mcp, version: 1.1.1 }
+      - { name: thinkingai-analytics-mcp, version: 0.3.6 }
+
+glossary_overrides: data/glossary_overrides.yaml
