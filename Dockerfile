@@ -15,10 +15,18 @@ COPY sources.yaml ./
 COPY data/glossary_overrides.yaml data/golden_questions.yaml ./data/
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable
 # Crawl + index. The raw cache is a BuildKit cache mount so rebuilds are incremental.
+# AEK_SYNC_STAMP busts the layer cache: pass a new value (CI passes the run id) to force a fresh crawl,
+# otherwise Docker would reuse the previously baked index. AEK_STRICT=1 fails the build when the golden-question
+# eval or the manifest sanity gate fails (CI uses it so a broken crawl is never published).
+ARG AEK_SYNC_STAMP=local
+ARG AEK_STRICT=0
 RUN --mount=type=cache,target=/build/data/raw,id=aek-raw \
-    /opt/venv/bin/ae-knowledge-mcp build --config sources.yaml --out /out/knowledge.db --cache /build/data/raw \
+    echo "sync stamp: ${AEK_SYNC_STAMP}" \
+ && /opt/venv/bin/ae-knowledge-mcp build --config sources.yaml --out /out/knowledge.db --cache /build/data/raw \
  && /opt/venv/bin/ae-knowledge-mcp stats --db /out/knowledge.db > /out/stats.json \
- && /opt/venv/bin/ae-knowledge-mcp eval --db /out/knowledge.db --questions data/golden_questions.yaml || true
+ && { /opt/venv/bin/ae-knowledge-mcp eval --db /out/knowledge.db --questions data/golden_questions.yaml \
+      || [ "$AEK_STRICT" != "1" ]; } \
+ && { /opt/venv/bin/python scripts/check_manifest.py /out/manifest.json || [ "$AEK_STRICT" != "1" ]; }
 
 # ---------------------------------------------------------------- runtime
 FROM python:3.12-slim AS runtime

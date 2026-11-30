@@ -87,6 +87,15 @@ uv run ae-knowledge-mcp serve --transport streamable-http --port 8000
 
 `build` is incremental: docs-v2 pages are re-fetched only when their `updateTime` changes, git sources are shallow-cloned once, npm tarballs are cached. `--only docs-v2,ae-cli` builds a subset; `--offline` / `--skip-fetch` reuse the cache.
 
+## Scheduled sync (CI)
+
+`.github/workflows/sync-knowledge.yml` re-crawls every source daily at 19:00 UTC (03:00 Asia/Shanghai), on manual
+dispatch, and on pushes to `main` that touch code or config. It runs the tests, builds the image with a fresh crawl
+(`AEK_SYNC_STAMP` busts the layer cache), and with `AEK_STRICT=1` fails if the golden-question eval drops below 90%
+or `scripts/check_manifest.py` finds a collapsed source. It then smoke-tests `/health` and pushes
+`ghcr.io/<owner>/ae-knowledge-mcp:latest`, `:YYYYMMDD` and `:sha-<commit>`. Pick up a new index with
+`docker pull … && docker restart`, or by recreating the container.
+
 ## Configuration
 
 `sources.yaml` declares every source (enabled, priority, license, repo/url, include/exclude globs). For development you can point the `ae-cli` source at a local install:
