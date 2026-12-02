@@ -7,8 +7,19 @@ defaults:
   user_agent: "ae-knowledge-mcp/0.1 (+https://github.com/ThinkingAIAgenticEngine)"
 
 sources:
-  docs-v2:
+  thinkingai-docs:
     enabled: true
+    priority: 1.0
+    license: "ThinkingData public product documentation"
+    # zh from docs.thinkingai.cn, en/ja/ko from docs.thinkingai.io (override per language with options.sites)
+    langs: [zh, en, ja, ko]
+    options:
+      areas: [manual, integration]
+
+  # Legacy site. Since 2026-10 its catalog no longer carries the SDK / integration guides; superseded by
+  # thinkingai-docs. Kept for reference only; enabling both would index every page twice.
+  docs-v2:
+    enabled: false
     priority: 1.0
     license: "ThinkingData public product documentation"
     base_url: https://docs-v2.thinkingdata.io/te-doc

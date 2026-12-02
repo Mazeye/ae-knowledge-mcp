@@ -8,7 +8,8 @@ Any MCP client (Claude Code, Claude Desktop, Cursor, custom agents on any LLM) c
 
 | Source | Content | Languages |
 |---|---|---|
-| `docs-v2` | Official docs at docs-v2.thinkingdata.io (latest version, crawled at build time) | zh-CN, en-US, ja-JP, ko-KR |
+| `thinkingai-docs` | Official docs: product manual (latest version) and integration / SDK guides from docs.thinkingai.cn (zh) and docs.thinkingai.io (en/ja/ko), crawled at build time | zh-CN, en-US, ja-JP, ko-KR |
+| `docs-v2` | Legacy docs-v2.thinkingdata.io. **Disabled**: since 2026-10 its catalog no longer has the SDK guides; superseded by `thinkingai-docs` | zh-CN, en-US, ja-JP, ko-KR |
 | `ae-cli` | Pure-knowledge parts of [ThinkingAIAgenticEngine/ae-cli](https://github.com/ThinkingAIAgenticEngine/ae-cli): SDK FAQs, LogBus2 guide, A/B design & diagnosis playbooks, tracking-plan mapping tables, 20 industry tracking-plan templates, analysis model contracts | zh / en / mixed |
 | `scenario-skills` | [ThinkingAIAgenticEngine/scenario-skills](https://github.com/ThinkingAIAgenticEngine/scenario-skills) business-scenario skills (`release/6.1`) | zh / en |
 | `apps-glossary` | docs.apps.thinkingai.io glossary API (600+ terms) merged with ae-cli terminology rulings and `data/glossary_overrides.yaml` | zh, en, ja, ko |
@@ -20,8 +21,11 @@ Any MCP client (Claude Code, Claude Desktop, Cursor, custom agents on any LLM) c
 The product is developed in China: zh-CN docs are written first, terminology is unified there, and the other
 languages are translated afterwards. The knowledge base encodes that directly:
 
-- At build time every zh-CN docs-v2 page records a translation-status table for en-US / ja-JP / ko-KR
+- At build time every zh-CN official-docs page records a translation-status table for en-US / ja-JP / ko-KR
   (`current`, `stale by N days`, `missing`); translated pages point back to their authoritative zh-CN page.
+  The docs site publishes no per-page update time, so freshness is estimated from each Markdown file's HTTP
+  `Last-Modified` (a translation more than a day older than its zh page is stale); a "translation" that is a verbatim
+  copy of the zh page counts as missing.
 - At query time a non-Chinese question is answered from that language's pages first; where the translation is
   missing or stale the zh-CN page is served instead (no language penalty) and the hit says so
   (`served_lang`, `requested_lang`, `reason`). A stale translation is always accompanied by its zh-CN page
@@ -39,7 +43,7 @@ Everything is indexed into one SQLite database (`FTS5` trigram, no embeddings, n
 | Tool | Purpose |
 |---|---|
 | `search_knowledge(query, lang?, source?, version?, limit)` | Ranked hits with snippets, `match_mode` (and / and+or / like) and glossary expansions |
-| `read_document(doc_id, section?, max_chars)` | Full Markdown with a citation header; `doc_id` also accepts a docs-v2 `code` |
+| `read_document(doc_id, section?, max_chars)` | Full Markdown with a citation header; `doc_id` also accepts an official-docs page name such as `event_analytics` |
 | `list_topics(source?, lang?, parent?)` | Browse the table of contents |
 | `lookup_term(term)` | Four-language glossary with usage rulings |
 | `sdk_guide(platform, topic?, lang?)` | SDK / ingestion-tool shortcut (android, ios, unity, java, logbus2, …) |
@@ -85,7 +89,7 @@ uv run ae-knowledge-mcp serve --transport stdio
 uv run ae-knowledge-mcp serve --transport streamable-http --port 8000
 ```
 
-`build` is incremental: docs-v2 pages are re-fetched only when their `updateTime` changes, git sources are shallow-cloned once, npm tarballs are cached. `--only docs-v2,ae-cli` builds a subset; `--offline` / `--skip-fetch` reuse the cache.
+`build` is incremental: official-docs pages use conditional GET (ETag), so only changed pages are downloaded; git sources are shallow-cloned once, npm tarballs are cached. `--only thinkingai-docs,ae-cli` builds a subset; `--offline` / `--skip-fetch` reuse the cache.
 
 ## Scheduled sync (CI)
 
@@ -110,7 +114,7 @@ or `scripts/check_manifest.py` finds a collapsed source. It then smoke-tests `/h
 
 ## Licensing notes
 
-The manifest (`knowledge_stats`, `data/manifest.json`) records license and provenance per source. docs-v2 and docs.apps content is ThinkingData product documentation; ae-cli declares MIT in `package.json` but the repository has no LICENSE file; scenario-skills declares no license; the three third-party sources are MIT. Review before publishing the image publicly.
+The manifest (`knowledge_stats`, `data/manifest.json`) records license and provenance per source. docs.thinkingai.cn/.io and docs.apps content is ThinkingData product documentation; ae-cli declares MIT in `package.json` but the repository has no LICENSE file; scenario-skills declares no license; the three third-party sources are MIT. Review before publishing the image publicly.
 
 ## Development
 

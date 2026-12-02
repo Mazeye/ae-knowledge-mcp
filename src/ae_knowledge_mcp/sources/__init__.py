@@ -7,8 +7,9 @@ from .base import Source
 
 def registry() -> dict[str, type[Source]]:
     from .docs_v2 import DocsV2Source
+    from .thinkingai_docs import ThinkingAIDocsSource
 
-    reg: dict[str, type[Source]] = {"docs-v2": DocsV2Source}
+    reg: dict[str, type[Source]] = {"thinkingai-docs": ThinkingAIDocsSource, "docs-v2": DocsV2Source}
     try:
         from .ae_cli import AeCliSource
 

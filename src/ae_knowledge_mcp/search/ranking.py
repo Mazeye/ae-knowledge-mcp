@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from ..model import DOCS_SOURCES
 from ..store import Hit, Store
 from .query import QueryPlan, SynonymMap, build_plan
 
@@ -95,10 +96,11 @@ def search(store: Store, query: str, *, syn: SynonymMap | None, lang: str | None
     # Chinese is the single source of truth. When the user works in another language, also look at zh-CN pages
     # whose translation into that language is missing or stale, and let them stand in (no language penalty).
     target_lang = lang or plan.lang_hint
-    if target_lang and target_lang != SOURCE_LANG and source in (None, "docs-v2") and (and_match or or_match):
+    if target_lang and target_lang != SOURCE_LANG and (source is None or source in DOCS_SOURCES) and (and_match or or_match):
         seen_docs = {h.doc_id for h in hits}
-        zh_hits = store.fts_search(and_match or or_match, lang=SOURCE_LANG, source="docs-v2", version=version,
-                                   code_prefixes=code_prefixes, limit=candidates)
+        zh_hits = [z for s in ([source] if source else DOCS_SOURCES)
+                   for z in store.fts_search(and_match or or_match, lang=SOURCE_LANG, source=s, version=version,
+                                             code_prefixes=code_prefixes, limit=candidates)]
         fallback = [h for h in zh_hits if h.doc_id not in seen_docs and _serves_as_fallback(h, target_lang)]
         if fallback:
             hits += fallback
@@ -137,8 +139,8 @@ def search(store: Store, query: str, *, syn: SynonymMap | None, lang: str | None
             break
         emit(h, sc, _translation_fields(h, target_lang))
         # a stale translation is always accompanied by its authoritative zh-CN page
-        if h.source == "docs-v2" and h.lang != SOURCE_LANG and (h.meta or {}).get("stale_by_days") and len(out) < limit:
-            zh = store.doc_by_code(h.code, SOURCE_LANG, "docs-v2")
+        if h.source in DOCS_SOURCES and h.lang != SOURCE_LANG and (h.meta or {}).get("stale_by_days") and len(out) < limit:
+            zh = store.doc_by_code(h.code, SOURCE_LANG, h.source)
             if zh is not None:
                 emit(zh, round(sc * 0.999, 3), {"authoritative": True, "served_lang": SOURCE_LANG, "requested_lang": target_lang,
                                                  "reason": f"{h.lang} edition is {h.meta.get('translation')}; zh-CN is the source of truth"})
@@ -147,7 +149,7 @@ def search(store: Store, query: str, *, syn: SynonymMap | None, lang: str | None
 
 def _translation_fields(h: Hit, target_lang: str | None) -> dict[str, Any]:
     """Hit annotations describing how this page relates to the zh-CN source of truth."""
-    if h.source != "docs-v2" or not h.meta:
+    if h.source not in DOCS_SOURCES or not h.meta:
         return {}
     if h.lang == SOURCE_LANG:
         st = _translation_state(h, target_lang)

@@ -1,28 +1,28 @@
 # Each question must surface one of the expected doc_id patterns within the top N hits.
 - q: 事件分析怎么配置指标
-  expect_any_of: ["docs-v2:zh-CN:event_analytics"]
+  expect_any_of: ["thinkingai-docs:zh-CN:event_analytics"]
 - q: How do I set super properties in the Android SDK?
-  expect_any_of: ["docs-v2:en-US:android_sdk_installation", "docs-v2:en-US:android_sdk_advanced", "ae-cli:*android_sdk_faq.md"]
+  expect_any_of: ["thinkingai-docs:en-US:android_sdk_installation", "thinkingai-docs:en-US:android_sdk_advanced", "ae-cli:*android_sdk_faq.md"]
 - q: LogBus2 メモリ
-  expect_any_of: ["docs-v2:ja-JP:logbus2_*"]
+  expect_any_of: ["thinkingai-docs:ja-JP:logbus2_*"]
 - q: SRM 是什么
   expect_any_of: ["ae-cli:*diagnostic-playbook.md", "ae-cli:*analyze_experiment.py", "ae-cli:*experiment*"]
 - q: A/B 实验结果不显著怎么办
-  expect_any_of: ["ae-cli:*decision-framework.md", "ae-cli:*diagnostic-playbook.md", "docs-v2:zh-CN:ab_test*", "docs-v2:zh-CN:*experiment*"]
+  expect_any_of: ["ae-cli:*decision-framework.md", "ae-cli:*diagnostic-playbook.md", "thinkingai-docs:zh-CN:ab_test*", "thinkingai-docs:zh-CN:*experiment*"]
 - q: 埋点方案 SLG 游戏需要哪些事件
   expect_any_of: ["ae-cli:zh-CN:tracking-plan-template/SLG*"]
 - q: 리텐션 분석
-  expect_any_of: ["docs-v2:ko-KR:retention*"]
+  expect_any_of: ["thinkingai-docs:ko-KR:retention*"]
 - q: user_set 和 user_setOnce 区别
-  expect_any_of: ["docs-v2:zh-CN:data_format", "docs-v2:zh-CN:*user_prop*", "docs-v2:zh-CN:*sdk*", "docs-v2:zh-CN:*"]
+  expect_any_of: ["thinkingai-docs:zh-CN:data_format", "thinkingai-docs:zh-CN:*user_prop*", "thinkingai-docs:zh-CN:*sdk*", "thinkingai-docs:zh-CN:*"]
 - q: "预置属性 #device_id"
-  expect_any_of: ["docs-v2:zh-CN:preset_properties", "docs-v2:zh-CN:*preset*"]
+  expect_any_of: ["thinkingai-docs:zh-CN:preset_properties", "thinkingai-docs:zh-CN:*preset*"]
 - q: LogBus2 内存占用
-  expect_any_of: ["ae-cli:*logbus2*", "docs-v2:zh-CN:logbus2_*"]
+  expect_any_of: ["ae-cli:*logbus2*", "thinkingai-docs:zh-CN:logbus2_*"]
 - q: 留存
-  expect_any_of: ["docs-v2:zh-CN:retention*", "docs-v2:*:retention*"]
+  expect_any_of: ["thinkingai-docs:zh-CN:retention*", "thinkingai-docs:*:retention*"]
 - q: Unity SDK 自动采集
-  expect_any_of: ["docs-v2:zh-CN:unity_sdk*", "ae-cli:*unity*", "ae-cli:*autotrack*"]
+  expect_any_of: ["thinkingai-docs:zh-CN:unity_sdk*", "ae-cli:*unity*", "ae-cli:*autotrack*"]
 - q: "MCP 認証 設定"
   lang: ja-JP
-  expect_any_of: ["docs-v2:zh-CN:mcp*"]   # no ja-JP edition -> zh-CN source of truth is served
+  expect_any_of: ["thinkingai-docs:ja-JP:mcp*", "thinkingai-docs:zh-CN:mcp*"]   # ja edition, or zh-CN when the ja one is missing/stale

@@ -2,7 +2,7 @@
 
 A scheduled sync must never publish an image whose index silently lost a source (API outage, changed
 page format, renamed repo path). Floors are deliberately well below the current counts
-(2026-11: ~3200 documents, docs-v2 ~2250, zh-CN ~720, glossary ~800) so normal churn passes.
+(2026-11: ~4250 documents, thinkingai-docs ~2980, zh-CN ~780, glossary ~870) so normal churn passes.
 
 Usage: python scripts/check_manifest.py /out/manifest.json
 """
@@ -13,12 +13,12 @@ import json
 import sys
 from pathlib import Path
 
-MIN_TOTAL_DOCS = 2000
-MIN_ZH_DOCS = 400
+MIN_TOTAL_DOCS = 3000
+MIN_ZH_DOCS = 600
 MIN_GLOSSARY_TERMS = 400
 # Per-source document floors. apps-glossary yields glossary terms, not documents.
 MIN_SOURCE_DOCS = {
-    "docs-v2": 1500,
+    "thinkingai-docs": 2400,
     "ae-cli": 40,
     "scenario-skills": 100,
     "apps-docs-ko": 300,

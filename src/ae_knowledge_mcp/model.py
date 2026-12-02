@@ -9,6 +9,8 @@ from typing import Any
 
 LANGS = ("zh-CN", "en-US", "ja-JP", "ko-KR")
 LANG_MIXED = "mixed"
+# Official product documentation sources; their zh-CN pages are the source of truth. First = current site.
+DOCS_SOURCES = ("thinkingai-docs", "docs-v2")
 
 
 @dataclass(slots=True)

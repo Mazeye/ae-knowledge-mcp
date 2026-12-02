@@ -296,10 +296,11 @@ class Store:
                    snippet=r["body_md"][:200].replace("\n", " "), meta=_loads(r["meta"]), updated_at=r["updated_at"])
 
     def translation_coverage(self) -> dict[str, dict[str, int]]:
-        """Per language: how many zh-CN docs-v2 pages are translated (current), stale, or missing."""
+        """Per language: how many zh-CN official-docs pages are translated (current), stale, or missing."""
         cov: dict[str, dict[str, int]] = {}
         rows = self.conn.execute(
-            "SELECT json_extract(meta, '$.translation_status') AS ts FROM documents WHERE source = 'docs-v2' AND lang = 'zh-CN' AND ts IS NOT NULL"
+            "SELECT json_extract(meta, '$.translation_status') AS ts FROM documents WHERE source IN ('thinkingai-docs', 'docs-v2') "
+            "AND lang = 'zh-CN' AND ts IS NOT NULL"
         )
         for r in rows:
             try:

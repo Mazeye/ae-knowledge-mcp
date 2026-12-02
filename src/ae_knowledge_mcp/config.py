@@ -97,7 +97,7 @@ class RuntimeSettings(BaseModel):
         )
 
 
-# platform -> docs-v2 `code` prefixes and ae-cli tags. Used by the sdk_guide tool.
+# platform -> official-docs page-name (`code`) prefixes and ae-cli tags. Used by the sdk_guide tool.
 SDK_PLATFORMS: dict[str, dict[str, list[str]]] = {
     "android": {"codes": ["android_sdk"], "tags": ["android"]},
     "ios": {"codes": ["ios_sdk"], "tags": ["ios"]},

@@ -35,7 +35,7 @@ INSTRUCTIONS = """\
 ThinkingData knowledge base (read-only). Covers TE (ThinkingEngine, the analytics platform: event/retention/funnel
 models, tracking-plan design, data rules, preset properties), AE (ThinkingAI Agentic Engine: agents, knowledge
 bases, engage/dataops), every client/server SDK, LogBus2/DataX/RESTful ingestion, A/B experiment methodology,
-industry tracking-plan templates and a 4-language glossary. Sources: official docs-v2 (zh-CN/en-US/ja-JP/ko-KR),
+industry tracking-plan templates and a 4-language glossary. Sources: official docs at docs.thinkingai.cn / docs.thinkingai.io (zh-CN/en-US/ja-JP/ko-KR),
 ThinkingData GitHub knowledge, third-party MIT knowledge.
 
 What this server can NOT do: query customer data, create or edit analytics assets, run experiments, or operate
@@ -53,11 +53,11 @@ truth; en-US / ja-JP / ko-KR pages are translations produced afterwards and can 
 `authoritative`, `translation`, `stale_by_days`, `served_lang` / `requested_lang` / `reason`. When a hit is marked
 stale or a zh-CN page is served because the requested language is "not translated", base your answer on the zh-CN
 content, answer in the user's language, and add one short sentence that the requested-language edition is not yet
-synchronised. A "current" translation may be quoted directly. Never treat a non-zh page as more recent than zh-CN.
+synchronised. A "current" translation may be quoted directly (freshness is estimated from publish times). Never treat a non-zh page as more recent than zh-CN.
 Terminology follows the same direction: Chinese terms are the anchor, other languages are their translations.
 
 Answer rules: reply in the user's language and translate quoted source text (many sources are Chinese or Korean).
-Cite the `url` of each document you rely on. Prefer docs-v2 (latest version) when sources conflict and say which
+Cite the `url` of each document you rely on. Prefer the official docs (source "thinkingai-docs", latest version) when sources conflict and say which
 version you used. Follow glossary rulings on terminology (e.g. Super Property = 公共事件属性, never 超级属性).
 Never invent API names, parameters or defaults that are not in the retrieved text.
 """
@@ -75,7 +75,7 @@ class HitT(TypedDict, total=False):
     score: float
     snippet: str
     other_langs: list[dict[str, str]]
-    authoritative: bool          # True for zh-CN docs-v2 pages (the source of truth)
+    authoritative: bool          # True for zh-CN official-docs pages (the source of truth)
     served_lang: str             # set when a zh-CN page stands in for a missing/stale translation
     requested_lang: str | None
     reason: str
@@ -162,18 +162,18 @@ def make_server(db_path: Path) -> MCPServer:
 
     @mcp.tool()
     def search_knowledge(query: str, ctx: Context, lang: Lang | None = None,
-                         source: Literal["docs-v2", "ae-cli", "scenario-skills", "apps-docs-ko", "tp-mcp"] | None = None,
+                         source: Literal["thinkingai-docs", "docs-v2", "ae-cli", "scenario-skills", "apps-docs-ko", "tp-mcp"] | None = None,
                          version: str | None = None, limit: int = 8) -> SearchResultT:
         """Keyword search over ThinkingData TE/AE documentation, SDK FAQs, analytics methodology, tracking-plan
         templates and A/B testing guides. Returns ranked document hits with snippets; call read_document(doc_id) for
         the full text. `lang` filters to one language edition; `source` restricts to one knowledge source;
-        `version` restricts docs-v2 pages to a product version (e.g. "6.1")."""
+        `version` restricts product-manual pages to a product version (e.g. "6.1")."""
         return _search(ctx, query, lang, source, version, limit)
 
     @mcp.tool(structured_output=False)
     def read_document(doc_id: str, ctx: Context, section: str | None = None, max_chars: int = 30000) -> str:
-        """Return one document as Markdown. `doc_id` comes from search_knowledge / list_topics (a docs-v2 `code`
-        such as "event_analytics" or a wikiToken is also accepted). `section` returns only the part under the
+        """Return one document as Markdown. `doc_id` comes from search_knowledge / list_topics (an official-docs page
+        name such as "event_analytics" is also accepted). `section` returns only the part under the
         heading whose text contains it. Output starts with a citation header (title, breadcrumb, source, url)."""
         st = state(ctx)
         doc = st.store.get_document(doc_id)
@@ -193,9 +193,9 @@ def make_server(db_path: Path) -> MCPServer:
         return header + "\n\n" + body
 
     @mcp.tool()
-    def list_topics(ctx: Context, source: Literal["docs-v2", "ae-cli", "scenario-skills", "apps-docs-ko", "tp-mcp"] | None = None,
+    def list_topics(ctx: Context, source: Literal["thinkingai-docs", "docs-v2", "ae-cli", "scenario-skills", "apps-docs-ko", "tp-mcp"] | None = None,
                     lang: Lang | None = None, parent: str | None = None) -> TocResultT:
-        """Browse the table of contents. Without `parent`, returns top-level nodes (docs-v2 chapters per language,
+        """Browse the table of contents. Without `parent`, returns top-level nodes (official-docs chapters per language,
         ae-cli skill folders, scenario-skill categories). Pass a doc_id as `parent` to list its children."""
         st = state(ctx)
         if parent is None and source is None and lang is None:
@@ -248,7 +248,7 @@ def make_server(db_path: Path) -> MCPServer:
     @mcp.tool()
     def knowledge_stats(ctx: Context) -> dict[str, Any]:
         """Describe what this knowledge base contains: sources with license/provenance, document and chunk counts per
-        source and language, glossary size, docs-v2 version(s), build time, and `translation_coverage` — for each
+        source and language, glossary size, docs version(s), build time, and `translation_coverage` — for each
         language, how many zh-CN (source-of-truth) pages are translated, stale, or missing."""
         return state(ctx).store.stats()
 

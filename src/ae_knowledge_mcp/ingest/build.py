@@ -12,7 +12,7 @@ from typing import Any
 
 from .. import __version__
 from ..config import BuildConfig
-from ..model import GlossaryTerm
+from ..model import DOCS_SOURCES, GlossaryTerm
 from ..sources import registry
 from ..store import Store
 from .chunker import chunk_document
@@ -72,8 +72,8 @@ def build(config: BuildConfig, out: Path, *, only: list[str] | None = None, offl
             "license": scfg.license, "priority": scfg.priority, "provenance": prov, "documents": n_docs, "chunks": n_chunks,
             "fetch": asdict(src.report), "seconds": round(time.time() - t0, 1),
         }
-        if name == "docs-v2":
-            manifest["docs_versions"] = prov.get("versions", [])
+        if name in DOCS_SOURCES and prov.get("versions"):
+            manifest["docs_versions"] = sorted({*manifest["docs_versions"], *prov["versions"]})
         log.info("%s: %d documents, %d chunks in %.1fs", name, n_docs, n_chunks, time.time() - t0)
 
     merged = merge_glossary(glossary_terms, config.glossary_overrides)
