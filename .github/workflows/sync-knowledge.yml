@@ -3,7 +3,7 @@ name: sync-knowledge
 # Re-crawl every source, rebuild the index and publish a fresh image to GHCR.
 on:
   schedule:
-    - cron: "0 19 * * *"   # daily 19:00 UTC = 03:00 Asia/Shanghai
+    - cron: "37 18 * * *"  # daily 18:37 UTC = 02:37 Asia/Shanghai; off the hour, where GitHub delays scheduled runs most
   workflow_dispatch:
   push:
     branches: [main]

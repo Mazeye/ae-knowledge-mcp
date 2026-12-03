@@ -93,7 +93,7 @@ uv run ae-knowledge-mcp serve --transport streamable-http --port 8000
 
 ## Scheduled sync (CI)
 
-`.github/workflows/sync-knowledge.yml` re-crawls every source daily at 19:00 UTC (03:00 Asia/Shanghai), on manual
+`.github/workflows/sync-knowledge.yml` re-crawls every source daily at 18:37 UTC (02:37 Asia/Shanghai; GitHub may start scheduled runs late), on manual
 dispatch, and on pushes to `main` that touch code or config. It runs the tests, builds the image with a fresh crawl
 (`AEK_SYNC_STAMP` busts the layer cache), and with `AEK_STRICT=1` fails if the golden-question eval drops below 90%
 or `scripts/check_manifest.py` finds a collapsed source. It then smoke-tests `/health` and pushes
